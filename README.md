@@ -1,19 +1,67 @@
 # Hotellteknikeren StreamBox
 
-Hotellteknikeren StreamBox is an open source appliance project for Raspberry Pi OS Lite.
+Hotellteknikeren StreamBox is a lightweight open source appliance for Raspberry Pi OS Lite.
 
-The goal of this project is to provide a reliable kiosk-style streaming box that automatically starts Chromium in kiosk mode at boot and displays Vimeo Events for unattended operation.
+It automatically starts Chromium in kiosk mode on boot and opens a configured Vimeo Events URL for unattended playback.
 
-## Project Status
+## Features
 
-Initial project structure has been created. Functionality is intentionally not implemented yet.
+- Raspberry Pi OS Lite target
+- Python 3.12 launcher
+- Chromium kiosk mode startup
+- Vimeo URL loaded from JSON config
+- Hidden mouse cursor in kiosk session
+- Automatic Chromium restart on crash
+- systemd service for boot-time start
+- Single-command installer
 
-## Planned Scope
+## Requirements
 
-- Boot-time appliance behavior
-- Automatic Chromium kiosk startup
-- Vimeo Events playback workflow
-- Service and installer tooling for Raspberry Pi deployments
+- Raspberry Pi OS Lite
+- Python 3.12 package availability
+- Chromium browser package availability
+- Internet connection during install
+
+## Configuration
+
+Edit [config/settings.json](config/settings.json):
+
+```json
+{
+	"vimeo_url": "https://vimeo.com/event/replace-with-your-event-id",
+	"chromium_binary": "",
+	"restart_delay_seconds": 3
+}
+```
+
+- `vimeo_url`: Vimeo Events URL to open at startup.
+- `chromium_binary`: Optional full path to Chromium binary. Leave empty to auto-detect.
+- `restart_delay_seconds`: Delay before restart when Chromium exits unexpectedly.
+
+## Installation
+
+Run on Raspberry Pi OS Lite:
+
+```bash
+cd /path/to/hotellteknikeren-streambox
+chmod +x installer/install.sh scripts/start_streambox.sh
+sudo ./installer/install.sh
+```
+
+The installer will:
+
+- Install required apt packages
+- Copy project to `/opt/hotellteknikeren-streambox`
+- Install and enable `streambox.service`
+- Start StreamBox immediately
+
+## Service Management
+
+```bash
+sudo systemctl status streambox.service
+sudo systemctl restart streambox.service
+sudo journalctl -u streambox.service -f
+```
 
 ## Repository Layout
 
